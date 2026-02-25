@@ -19,7 +19,7 @@
         }
 
         /// <summary>
-        /// Parse the maze file file into 2d int array.
+        /// Parse the maze file
         /// </summary>
         /// <param name="filePath">Path to the maze file</param>
         /// <returns>
@@ -47,6 +47,20 @@
             _entrance = (-1, -1);
             _exit = (-1, -1);
 
+            return LoadMaze(lines, rows, cols);
+        }
+
+        /// <summary>
+        /// Take string array of maze lines and load it into 2d int array
+        /// </summary>
+        /// <param name="lines">String array of each line in the maze</param>
+        /// <param name="rows">Number of rows in maze</param>
+        /// <param name="cols">Number of cols in maze</param>
+        /// <returns>
+        /// True when the file was parsed successfully, otherwise false
+        /// </returns>
+        private bool LoadMaze(string[] lines, int rows, int cols)
+        {
             int entranceCount = 0;
             int exitCount = 0;
 
@@ -61,7 +75,7 @@
                     if (value != 0 && value != 1) // check if cell value is either 0 or 1
                         return false;
 
-                    // save entrance and exit
+                    // save entrance or exit
                     if (value == 1)
                     {
                         if (i == 0)
@@ -79,7 +93,6 @@
                     _maze[i, j] = value;
                 }
             }
-
             return entranceCount == 1 && exitCount == 1;
         }
 
@@ -90,7 +103,7 @@
         /// A list of coordinates representing valid path from entrance to exit.
         /// If there is no single valid path, returns empy list.
         /// </returns>
-        public List<(int row, int col)> Solve()
+        public List<(int row, int col)> FindPath()
         {
             _pathCount = 0;
             _currentPath.Clear();

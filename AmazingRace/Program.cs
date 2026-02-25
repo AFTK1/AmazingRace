@@ -23,7 +23,7 @@ namespace AmazingRace
                     continue;
                 }
 
-                var path = solver.Solve();
+                var path = solver.FindPath();
                 if (path.Count == 0)
                 {
                     Console.WriteLine("Failed to find single valid path");

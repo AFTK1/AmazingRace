@@ -19,7 +19,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -39,7 +39,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -59,7 +59,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -79,7 +79,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -100,7 +100,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -122,7 +122,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -143,7 +143,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -168,7 +168,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -194,7 +194,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             var expected = new List<(int, int)>
             {
@@ -217,7 +217,7 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(mazePath));
-            var result = solver.Solve();
+            var result = solver.FindPath();
 
             // Expect no path found
             Assert.Empty(result);
@@ -230,9 +230,20 @@ namespace AmazingRace.Tests
 
             var solver = new MazeSolver();
             Assert.True(solver.ParseFile(path));
-            var solution = solver.Solve();
+            var solution = solver.FindPath();
 
-            // Multiple paths => invalid maze => no solution returned
+            Assert.Empty(solution);
+        }
+
+        [Fact]
+        public void BlockedStartMaze()
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "BlockedStartMaze.txt");
+
+            var solver = new MazeSolver();
+            Assert.True(solver.ParseFile(path));
+            var solution = solver.FindPath();
+
             Assert.Empty(solution);
         }
     }

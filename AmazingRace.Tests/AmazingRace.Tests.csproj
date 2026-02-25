@@ -23,6 +23,9 @@
     <None Remove="TestMazes\ValidMazes\SmallMaze2.txt" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="TestMazes\BadMazes\BlockedStartMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="TestMazes\BadMazes\EmptyMaze.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -86,5 +89,8 @@
     <None Include="TestMazes\**\*.*">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="TestMazes\BadMazes\BlockedStartMaze.txt" />
   </ItemGroup>
 </Project>
