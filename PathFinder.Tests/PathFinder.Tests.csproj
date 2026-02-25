@@ -1,0 +1,90 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="TestMazes\BadMazes\EmptyMaze.txt" />
+    <None Remove="TestMazes\BadMazes\NoPathMaze.txt" />
+    <None Remove="TestMazes\BadMazes\TooSmallMaze.txt" />
+    <None Remove="TestMazes\BadMazes\TwoEntrancesMaze.txt" />
+    <None Remove="TestMazes\BadMazes\TwoExitsMaze.txt" />
+    <None Remove="TestMazes\BadMazes\TwoPathsMaze.txt" />
+    <None Remove="TestMazes\BadMazes\UnevenMaze.txt" />
+    <None Remove="TestMazes\ValidMazes\LargeComplexMaze.txt" />
+    <None Remove="TestMazes\ValidMazes\LargeMaze1.txt" />
+    <None Remove="TestMazes\ValidMazes\LargeMaze2.txt" />
+    <None Remove="TestMazes\ValidMazes\MediumComplexMaze.txt" />
+    <None Remove="TestMazes\ValidMazes\MediumMaze1.txt" />
+    <None Remove="TestMazes\ValidMazes\MediumMaze2.txt" />
+    <None Remove="TestMazes\ValidMazes\SmallComplexMaze.txt" />
+    <None Remove="TestMazes\ValidMazes\SmallMaze1.txt" />
+    <None Remove="TestMazes\ValidMazes\SmallMaze2.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="TestMazes\BadMazes\EmptyMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\BadMazes\NoPathMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\BadMazes\TooSmallMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\BadMazes\TwoEntrancesMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\BadMazes\TwoExitsMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\BadMazes\TwoPathsMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\BadMazes\UnevenMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\LargeComplexMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\LargeMaze1.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\LargeMaze2.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\MediumComplexMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\MediumMaze1.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\MediumMaze2.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\SmallComplexMaze.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\SmallMaze1.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestMazes\ValidMazes\SmallMaze2.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PathFinder\AmazingRace.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="TestMazes\**\*.*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
