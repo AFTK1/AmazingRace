@@ -1,4 +1,4 @@
-﻿namespace PathFinder
+﻿namespace AmazingRace
 {
     /// <summary>
     /// Parses and solves text-based mazes.

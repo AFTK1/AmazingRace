@@ -1,11 +1,11 @@
-using PathFinder;
+using AmazingRace;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Xunit;
 
-namespace PathFinder.Tests
+namespace AmazingRace.Tests
 {
     public class PathFindingTests
     {

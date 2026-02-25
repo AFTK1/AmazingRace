@@ -80,7 +80,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PathFinder\AmazingRace.csproj" />
+    <ProjectReference Include="..\AmazingRace\AmazingRace.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="TestMazes\**\*.*">

@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using Xunit;
-using PathFinder;
+using AmazingRace;
 
-namespace PathFinder.Tests
+namespace AmazingRace.Tests
 {
     public class FileParsingTests
     {
