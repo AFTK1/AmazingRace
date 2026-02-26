@@ -76,9 +76,11 @@
 
                 for (int j = 0; j < cols; j++)
                 {
-                    int value = Convert.ToInt32(lines[i][j].ToString());
-                    if (value != 0 && value != 1) // check if cell value is either 0 or 1
+                    char currentChar = lines[i][j];
+                    if (currentChar != '0' && currentChar != '1') // check if cell value is either 0 or 1
                         return false;
+
+                    int value = Convert.ToInt32(currentChar.ToString());
 
                     // save entrance or exit
                     if (value == 1)

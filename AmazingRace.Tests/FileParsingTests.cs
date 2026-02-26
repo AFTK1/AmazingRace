@@ -77,5 +77,14 @@ namespace AmazingRace.Tests
             var result = solver.ParseFile(path);
             Assert.False(result);
         }
+
+        [Fact]
+        public void MazeWithNonIntegerCharacter()
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "NonIntegerMaze.txt");
+            var solver = new MazeSolver();
+            var result = solver.ParseFile(path);
+            Assert.False(result);
+        }
     }
 }
