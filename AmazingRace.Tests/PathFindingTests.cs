@@ -221,6 +221,7 @@ namespace AmazingRace.Tests
 
             // Expect no path found
             Assert.Empty(result);
+            Assert.Equal(0, solver.PathCount);
         }
 
         [Fact]
@@ -233,6 +234,7 @@ namespace AmazingRace.Tests
             var solution = solver.FindPath();
 
             Assert.Empty(solution);
+            Assert.Equal(2, solver.PathCount);
         }
 
         [Fact]

@@ -24,9 +24,15 @@ namespace AmazingRace
                 }
 
                 var path = solver.FindPath();
-                if (path.Count == 0)
+
+                if (solver.PathCount > 1)
                 {
-                    Console.WriteLine("Failed to find single valid path");
+                    Console.WriteLine("Found more than one valid path");
+                    continue;
+                }
+                else if (solver.PathCount == 0)
+                {
+                    Console.WriteLine("Failed to find a valid path");
                     continue;
                 }
 

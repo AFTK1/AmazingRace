@@ -13,6 +13,11 @@
         private (int row, int col) _exit;
         private int _pathCount;
 
+        public int PathCount 
+        {
+            get => _pathCount;            
+        }
+
         public MazeSolver() {
             _currentPath = new List<(int, int)>();
             _solutionPath = new List<(int, int)>();
