@@ -13,11 +13,6 @@
         private (int row, int col) _exit;
         private int _pathCount;
 
-        public int PathCount 
-        {
-            get => _pathCount;            
-        }
-
         public MazeSolver() {
             _currentPath = new List<(int, int)>();
             _solutionPath = new List<(int, int)>();
@@ -30,29 +25,32 @@
         /// <returns>
         /// True when the file was parsed successfully, otherwise false
         /// </returns>
-        public bool ParseFile(string filePath)
+        public void ParseFile(string filePath)
         {
             // exit early if filePath is null or file does not exist
-            if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
-                return false;
+            if (string.IsNullOrWhiteSpace(filePath))
+                throw new ArgumentException("File path cannot be null or empty.");
+
+            if (!File.Exists(filePath))
+                throw new FileNotFoundException("File cannot be found.", filePath);
 
             var lines = File.ReadAllLines(filePath);
 
-            if (lines.Length == 0) // check if file is empty
-                return false;
+            if (lines.Length == 0)
+                throw new InvalidDataException("File is empty");
 
             int rows = lines.Length;
             int cols = lines[0].Length;
 
             if (rows < 2) // check if there are at least 2 rows for entrance and exit
-                return false;
+                throw new ArgumentException("File has an insufficient number of rows");
 
             _maze = new int[rows, cols];
             _visited = new bool[rows, cols];
             _entrance = (-1, -1);
-            _exit = (-1, -1);
-
-            return LoadMaze(lines, rows, cols);
+            _exit = (-1, -1);  
+            
+            LoadMaze(lines, rows, cols);
         }
 
         /// <summary>
@@ -64,7 +62,7 @@
         /// <returns>
         /// True when the file was parsed successfully, otherwise false
         /// </returns>
-        private bool LoadMaze(string[] lines, int rows, int cols)
+        private void LoadMaze(string[] lines, int rows, int cols)
         {
             int entranceCount = 0;
             int exitCount = 0;
@@ -72,13 +70,13 @@
             for (int i = 0; i < rows; i++)
             {
                 if (lines[i].Length != cols) // check if all rows have the same number of columns
-                    return false;
+                    throw new InvalidDataException("File has uneven rows");
 
                 for (int j = 0; j < cols; j++)
                 {
                     char currentChar = lines[i][j];
                     if (currentChar != '0' && currentChar != '1') // check if cell value is either 0 or 1
-                        return false;
+                        throw new InvalidDataException("File contains invalid characters");
 
                     int value = Convert.ToInt32(currentChar.ToString());
 
@@ -100,7 +98,9 @@
                     _maze[i, j] = value;
                 }
             }
-            return entranceCount == 1 && exitCount == 1;
+
+            if (entranceCount != 1 || exitCount != 1)
+                throw new InvalidDataException("File must contain exactly one entrance and one exit");
         }
 
         /// <summary>
@@ -115,13 +115,21 @@
             _pathCount = 0;
             _currentPath.Clear();
             _solutionPath.Clear();
+
+            if (_maze == null)
+                throw new InvalidOperationException("Maze has not been loaded.");
+
             _visited = new bool[_maze.GetLength(0), _maze.GetLength(1)];
 
             // Start DFS from the entrance
             DFS(_entrance.row, _entrance.col);
 
-            // if path count is 1, return the solution path, otherwise return empty list
-            return _pathCount == 1 ? new List<(int, int)>(_solutionPath) : new List<(int, int)>();
+            if (_pathCount > 1)
+                throw new InvalidOperationException("Found more than one valid path");
+            if(_pathCount == 0)
+                throw new InvalidOperationException("Failed to find a valid path");
+
+            return new List<(int, int)>(_solutionPath);
         }
 
         /// <summary>

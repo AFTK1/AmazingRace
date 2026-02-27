@@ -12,16 +12,14 @@ namespace AmazingRace.Tests
         {
             var invalidPath = "this/path/does/not/exist.txt";
             var solver = new MazeSolver();
-            var result = solver.ParseFile(invalidPath);
-            Assert.False(result);
+            Assert.Throws<FileNotFoundException>(() => solver.ParseFile(invalidPath));
         }
 
         [Fact]
         public void EmptyFilePath()
         {
             var solver = new MazeSolver();
-            var result = solver.ParseFile(string.Empty);
-            Assert.False(result);
+            Assert.Throws<ArgumentException>(() => solver.ParseFile(string.Empty));
         }
 
         [Fact]
@@ -29,17 +27,15 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "EmptyMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<InvalidDataException>(() => solver.ParseFile(path));
         }
 
         [Fact]
         public void UnevenMaze()
         {
-            var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "UneveMaze.txt");
+            var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "UnevenMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<InvalidDataException>(() => solver.ParseFile(path));
         }
 
         [Fact]
@@ -47,8 +43,7 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "TwoEntrancesMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<InvalidDataException>(() => solver.ParseFile(path));
         }
 
         [Fact]
@@ -56,8 +51,7 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "TwoExitsMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<InvalidDataException>(() => solver.ParseFile(path));
         }
 
         [Fact]
@@ -65,8 +59,7 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "TooSmallMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<ArgumentException>(() => solver.ParseFile(path));
         }
 
         [Fact]
@@ -74,8 +67,7 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "InvalidCharacterMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<InvalidDataException>(() => solver.ParseFile(path));
         }
 
         [Fact]
@@ -83,8 +75,7 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "NonIntegerMaze.txt");
             var solver = new MazeSolver();
-            var result = solver.ParseFile(path);
-            Assert.False(result);
+            Assert.Throws<InvalidDataException>(() => solver.ParseFile(path));
         }
     }
 }

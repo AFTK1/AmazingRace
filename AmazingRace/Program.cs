@@ -16,32 +16,25 @@ namespace AmazingRace
 
                 if (string.Equals(filePath, "q", StringComparison.OrdinalIgnoreCase)) break;
 
-                var solver = new MazeSolver();
-                if (!solver.ParseFile(filePath))
+                try
                 {
-                    Console.WriteLine("Failed to parse maze file.");
-                    continue;
-                }
+                    MazeSolver solver = new MazeSolver();
+                    solver.ParseFile(filePath);
 
-                var path = solver.FindPath();
+                    var path = solver.FindPath();
 
-                if (solver.PathCount > 1)
+                    Console.WriteLine("Path found:");
+                    foreach (var (r, c) in path)
+                    {
+                        Console.Write($"({r},{c}) ");
+                    }
+                    Console.WriteLine();
+                }
+                catch (Exception ex)
                 {
-                    Console.WriteLine("Found more than one valid path");
+                    Console.WriteLine($"Error solving maze: {ex.Message}");
                     continue;
-                }
-                else if (solver.PathCount == 0)
-                {
-                    Console.WriteLine("Failed to find a valid path");
-                    continue;
-                }
-
-                Console.WriteLine("Path found:");
-                foreach (var (r, c) in path)
-                {
-                    Console.Write($"({r},{c}) ");
-                }
-                Console.WriteLine();
+                }       
             }
         }
     }
