@@ -9,7 +9,7 @@ namespace AmazingRace
     /// </summary>
     public class DfsMazePathFinder : IMazePathFinder
     {
-        // instance fields used by the recursive DFS implementation
+
         private Maze? _maze;
         private int[,]? _grid;
         private bool[,]? _visited;
@@ -23,6 +23,11 @@ namespace AmazingRace
         /// Find a unique simple path from the maze entrance to exit. Throws when
         /// there are zero or multiple paths.
         /// </summary>
+        /// <param name="maze">The parsed <see cref="Maze"/> to search.</param>
+        /// <returns>List of coordinates describing the path from entrance to exit.</returns>
+        /// <exception cref="ArgumentNullException">When <paramref name="maze"/> is null.</exception>
+        /// <exception cref="InvalidDataException">When the maze entrance/exit are invalid.</exception>
+        /// <exception cref="InvalidOperationException">When zero or multiple paths are found.</exception>
         public List<(int row, int col)> FindPath(Maze maze)
         {
             if (maze == null) throw new ArgumentNullException(nameof(maze));
@@ -55,9 +60,12 @@ namespace AmazingRace
         }
 
         /// <summary>
-        /// Recursive DFS using instance fields. Signature keeps only row/col
-        /// so the recursive calls are concise.
+        /// Recursive DFS helper that explores the maze from the provided
+        /// coordinates using instance fields for state. This method updates
+        /// the instance-level _foundPath and _pathCount when it reaches the exit.
         /// </summary>
+        /// <param name="r">Current row index.</param>
+        /// <param name="c">Current column index.</param>
         private void DFS(int r, int c)
         {
             if (_pathCount > 1) return;
