@@ -18,10 +18,11 @@ namespace AmazingRace
 
                 try
                 {
-                    MazeSolver solver = new MazeSolver();
-                    solver.ParseFile(filePath);
+                    var parser = new MazeParser();
+                    var maze = parser.Parse(filePath);
 
-                    var path = solver.FindPath();
+                    var solver = new MazeSolver();
+                    var path = solver.Solve(maze);
 
                     Console.WriteLine("Path found:");
                     foreach (var (r, c) in path)
@@ -30,11 +31,26 @@ namespace AmazingRace
                     }
                     Console.WriteLine();
                 }
-                catch (Exception ex)
+                catch (FileNotFoundException)
                 {
-                    Console.WriteLine($"Error solving maze: {ex.Message}");
-                    continue;
-                }       
+                    Console.WriteLine("File not found.");
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine($"Invalid input: {ex.Message}");
+                }
+                catch (InvalidDataException ex)
+                {
+                    Console.WriteLine($"Invalid maze: {ex.Message}");
+                }
+                catch (InvalidOperationException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("Unexpected error occurred.");
+                }
             }
         }
     }
