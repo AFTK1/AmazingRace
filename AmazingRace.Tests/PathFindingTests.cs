@@ -17,9 +17,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "SmallMaze1.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -37,9 +38,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "SmallMaze2.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -57,9 +59,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "SmallComplexMaze.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -77,9 +80,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "MediumMaze1.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -98,9 +102,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "MediumMaze2.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -120,9 +125,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "MediumComplexMaze.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -141,9 +147,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "LargeMaze1.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -166,9 +173,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "LargeMaze2.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -192,9 +200,10 @@ namespace AmazingRace.Tests
                 "TestMazes", "ValidMazes", "LargeComplexMaze.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
+            var result = solver.Solve(maze);
 
             var expected = new List<(int, int)>
             {
@@ -215,13 +224,11 @@ namespace AmazingRace.Tests
                 "TestMazes", "BadMazes", "NoPathMaze.txt"
             );
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(mazePath);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(mazePath));
-            var result = solver.FindPath();
-
-            // Expect no path found
-            Assert.Empty(result);
-            Assert.Equal(0, solver.PathCount);
+            var ex = Assert.Throws<InvalidOperationException>(() => solver.Solve(maze));
+            Assert.Contains("Failed to find a valid path", ex.Message, StringComparison.OrdinalIgnoreCase);
         }
 
         [Fact]
@@ -229,12 +236,11 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "TwoPathsMaze.txt");
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(path);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(path));
-            var solution = solver.FindPath();
-
-            Assert.Empty(solution);
-            Assert.Equal(2, solver.PathCount);
+            var ex = Assert.Throws<InvalidOperationException>(() => solver.Solve(maze));
+            Assert.Contains("more than one valid path", ex.Message, StringComparison.OrdinalIgnoreCase);
         }
 
         [Fact]
@@ -242,11 +248,11 @@ namespace AmazingRace.Tests
         {
             var path = Path.Combine(AppContext.BaseDirectory, "TestMazes", "BadMazes", "BlockedStartMaze.txt");
 
+            var parser = new MazeParser();
+            var maze = parser.Parse(path);
             var solver = new MazeSolver();
-            Assert.True(solver.ParseFile(path));
-            var solution = solver.FindPath();
-
-            Assert.Empty(solution);
+            var ex = Assert.Throws<InvalidOperationException>(() => solver.Solve(maze));
+            Assert.Contains("Failed to find a valid path", ex.Message, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

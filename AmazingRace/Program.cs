@@ -16,32 +16,41 @@ namespace AmazingRace
 
                 if (string.Equals(filePath, "q", StringComparison.OrdinalIgnoreCase)) break;
 
-                var solver = new MazeSolver();
-                if (!solver.ParseFile(filePath))
+                try
                 {
-                    Console.WriteLine("Failed to parse maze file.");
-                    continue;
-                }
+                    var parser = new MazeParser();
+                    var maze = parser.Parse(filePath);
 
-                var path = solver.FindPath();
+                    var solver = new MazeSolver();
+                    var path = solver.Solve(maze);
 
-                if (solver.PathCount > 1)
-                {
-                    Console.WriteLine("Found more than one valid path");
-                    continue;
+                    Console.WriteLine("Path found:");
+                    foreach (var (r, c) in path)
+                    {
+                        Console.Write($"({r},{c}) ");
+                    }
+                    Console.WriteLine();
                 }
-                else if (solver.PathCount == 0)
+                catch (FileNotFoundException)
                 {
-                    Console.WriteLine("Failed to find a valid path");
-                    continue;
+                    Console.WriteLine("File not found.");
                 }
-
-                Console.WriteLine("Path found:");
-                foreach (var (r, c) in path)
+                catch (ArgumentException ex)
                 {
-                    Console.Write($"({r},{c}) ");
+                    Console.WriteLine($"Invalid input: {ex.Message}");
                 }
-                Console.WriteLine();
+                catch (InvalidDataException ex)
+                {
+                    Console.WriteLine($"Invalid maze: {ex.Message}");
+                }
+                catch (InvalidOperationException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("Unexpected error occurred.");
+                }
             }
         }
     }
